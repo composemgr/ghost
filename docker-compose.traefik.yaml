@@ -33,6 +33,12 @@ services:
       mail__from: ${EMAIL_SERVER_MAIL_FROM:-noreply@example.com}
       CONTAINER_NAME: ghost-app
       HOSTNAME: ${BASE_HOST_NAME:-$HOSTNAME}
+    healthcheck:
+      test: ['CMD', 'bash', '-c', 'exec 3<>/dev/tcp/127.0.0.1/2368']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
     volumes:
       - './volumes/data/ghost:/var/lib/ghost/content'
     depends_on:
